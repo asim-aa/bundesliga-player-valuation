@@ -1,41 +1,92 @@
-# Byte-compiled / caching
+# =========================
+# Python bytecode / cache
+# =========================
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Jupyter checkpoints
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
 **/.ipynb_checkpoints/
 
-# VS Code settings
+# =========================
+# VS Code / IDE
+# =========================
 .vscode/
 settings.json
+.idea/
 
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
 
-# Keep raw data tracked (remove these lines if you later want to ignore your raw CSV)
-!data/raw/
-!data/raw/*.csv
-
-# Environment files
+# =========================
+# Environment / secrets
+# =========================
 .env
+*.env
 
-# Jupyter checkpoint files
-**/.ipynb_checkpoints/
+# =========================
+# Model artifacts
+# =========================
+models/*.pkl
+models/*.joblib
+models/*.onnx
 
-# VSCode settings
-.vscode/
-settings.json
+# =========================
+# Output files
+# =========================
+outputs/
+figures/
+plots/
+*.png
+*.jpg
+*.jpeg
+*.pdf
 
-# Any stray “-checkpoint” files
-*-checkpoint.md
-*-checkpoint.txt
-# Jupyter checkpoints
-**/.ipynb_checkpoints/
+# =========================
+# Logs
+# =========================
+logs/
+*.log
 
+# =========================
+# Temporary / misc
+# =========================
+*.tmp
+*.swp
+*.bak
 
+# =========================
+# Python packaging
+# =========================
+build/
+dist/
+*.egg-info/
+.eggs/
 
-# Checkpoint files
-*-checkpoint.md
-*-checkpoint.txt
+# =========================
+# Testing / coverage
+# =========================
+.coverage
+htmlcov/
+.pytest_cache/
 
-# Nested repo folder
-/bundesliga-player-valuation/
+# =========================
+# Large raw datasets (optional)
+# Uncomment if needed
+# =========================
+# data/raw/
+# data/interim/
