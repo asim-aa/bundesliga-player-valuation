@@ -1,6 +1,6 @@
 # Bundesliga player market value regression pipeline
 # - Loads processed player data from CSV
-# - Builds preprocessing (impute/scale/encode) + RandomForest regressor
+# - Builds preprocessing (impute/scale/encode) + XGBoost regressor
 # - Trains, evaluates, and saves a scikit-learn Pipeline via joblib
 # Usage example:
 #   python -m src.model_pipeline data/processed_players.csv models/pipeline.joblib --test-size 0.2
@@ -12,16 +12,16 @@ from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import Lasso
+from xgboost import XGBRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
 
 # 1) FINAL FEATURE LISTS
+# price_to_max (price_eur / max_price_eur) must stay out of this list: with
+# max_price_eur it gives the model the exact price it is meant to predict.
 NUMERIC_FEATURES = [
     'age',
     'max_price_eur',    # peak market value
-    'price_to_max',     # relative value: price_eur / max_price_eur
     'tenure_years'
 ]
 CATEGORICAL_FEATURES = [
@@ -31,14 +31,12 @@ CATEGORICAL_FEATURES = [
 ]
 
 
-# Load CSV and compute engineered features.
+# Load CSV and drop rows without a price.
 def load_data(csv_path: str) -> pd.DataFrame:
     """
-    Load the CSV into a DataFrame and compute any engineered features.
+    Load the CSV into a DataFrame, keeping only players with a known price.
     """
     df = pd.read_csv(csv_path)
-    if 'price_to_max' not in df.columns:
-        df['price_to_max'] = df['price_eur'] / df['max_price_eur']
     df = df.dropna(subset=['price_eur'])
     return df
 
@@ -67,16 +65,22 @@ def build_preprocessor() -> ColumnTransformer:
     return preprocessor
 
 
-# Assemble preprocessing + RandomForest into a Pipeline.
+# Assemble preprocessing + XGBoost into a Pipeline.
 def build_model_pipeline() -> Pipeline:
     """
-    Assemble preprocessing + RandomForest regressor.
+    Assemble preprocessing + XGBoost regressor.
     """
     preprocessor = build_preprocessor()
-    # Best from recent tuning: Lasso with alpha=0.001
+    # Best from tuning (see docs/RESULTS.md)
     pipeline = Pipeline([
         ('preprocessor', preprocessor),
-        ('regressor', Lasso(alpha=0.001, max_iter=5000, random_state=42))
+        ('regressor', XGBRegressor(
+            objective='reg:squarederror',
+            learning_rate=0.1,
+            n_estimators=200,
+            subsample=0.7,
+            random_state=42,
+        ))
     ])
     return pipeline
 

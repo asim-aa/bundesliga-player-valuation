@@ -85,6 +85,7 @@ def shap_summary(model, X_trans, feature_names, save_path=None):
     if shap is None:
         print("shap not installed; skipping SHAP summary.")
         return
+    plt.close("all")  # start clean, not on top of the importance chart
     try:
         if hasattr(model, "coef_"):
             explainer = shap.LinearExplainer(model, X_trans, feature_dependence="independent")

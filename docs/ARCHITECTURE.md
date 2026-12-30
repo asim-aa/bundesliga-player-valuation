@@ -25,10 +25,10 @@ High-level view of the data flow and main components.
 
 - `src/model_pipeline.py`:
   - Defines final feature lists and preprocessing.
-  - Trains the selected estimator (currently Lasso with alpha=0.001) inside a `Pipeline` and saves the artifact.
+  - Trains the selected estimator (currently XGBoost with the tuned settings) inside a `Pipeline` and saves the artifact.
 
 - `src/model_tuning_and_comparison.py`:
-  - Infers numeric/categorical columns from train split; builds `ColumnTransformer`.
+  - Uses the shared feature lists and preprocessor from `src/model_pipeline.py`.
   - Tunes Ridge, Lasso, RandomForest, and XGBoost with GridSearchCV.
 
 - `src/cli.py` and `src/final.py`:

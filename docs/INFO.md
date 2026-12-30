@@ -36,7 +36,7 @@ This process outputs a tidy file in **`data/processed/players_clean.csv`**, read
 With clean data in hand, I moved on to feature engineering. This means deriving new, useful columns that capture important insights. For example:
 
 - **Tenure Years:** How long each player has been with their current club.
-- **Price Ratio:** A comparison of a player’s current value against their maximum observed value.
+- **Price Ratio:** A comparison of a player’s current value against their maximum observed value. (Kept in the dataset for exploration, but not given to the model, because it would reveal the answer.)
 - **Age Group:** Simple categories such as “Under 21” or “30+” to separate players by generation.
 - **Height Category:** Labels like “Short,” “Average,” or “Tall” to quickly assess physical profiles.
 

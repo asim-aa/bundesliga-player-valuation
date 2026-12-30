@@ -18,26 +18,26 @@ Example output (your numbers may vary):
 ```
 → Tuning Ridge…
   • Best params: {'model__alpha': 10}
-  • Test RMSE = 5.013, R² = 0.867
+  • Test RMSE = 6.124, R² = 0.802
 
 → Tuning Lasso…
   • Best params: {'model__alpha': 0.1}
-  • Test RMSE = 4.788, R² = 0.879
+  • Test RMSE = 5.939, R² = 0.814
 
 → Tuning RandomForest…
-  • Best params: {'model__max_depth': 10, 'model__n_estimators': 200}
-  • Test RMSE = 3.209, R² = 0.946
+  • Best params: {'model__max_depth': 5, 'model__n_estimators': 100}
+  • Test RMSE = 5.264, R² = 0.854
 
 → Tuning XGBoost…
-  • Best params: {'model__learning_rate': 0.1, 'model__n_estimators': 200, 'model__subsample': 1.0}
-  • Test RMSE = 2.274, R² = 0.973
+  • Best params: {'model__learning_rate': 0.1, 'model__n_estimators': 200, 'model__subsample': 0.7}
+  • Test RMSE = 4.648, R² = 0.886
 
 === All models compared ===
           model      rmse        r2
-0       XGBoost  2.274074  0.972686
-1  RandomForest  3.208721  0.945619
-2         Lasso  4.788240  0.878903
-3         Ridge  5.012728  0.867282
+0       XGBoost  4.647865  0.885899
+1  RandomForest  5.263616  0.853665
+2         Lasso  5.939121  0.813695
+3         Ridge  6.124015  0.801914
 
 [tuning] Saved tuned best pipeline to: models/best_pipeline.pkl
 ```
@@ -59,6 +59,7 @@ What you’ll get:
   ![Projection: Marco Reus](../outputs/reus.png)
 
 Notes:
+- Both players were in the training data, so the first point sits close to their known price. With Musiala held out, the model estimates about €83M instead of his listed €110M.
 - Use `YE` (year-end). `Y` is deprecated in recent pandas.
 - `--no-show` avoids opening a GUI window (handy for servers/CI),
 - `--save` sets the output path.

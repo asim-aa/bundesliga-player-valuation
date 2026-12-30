@@ -6,7 +6,8 @@ from sklearn.model_selection import train_test_split
 df = pd.read_csv("data/processed/players_clean.csv")
 
 # 2. Split into features and target
-X = df.drop("price", axis=1)
+# price_eur is a copy of price, so it has to go too or the model sees the answer.
+X = df.drop(columns=["price", "price_eur"])
 y = df["price"]
 
 

@@ -41,7 +41,7 @@ Transform raw columns into model-ready inputs: impute, scale, and encode. Augmen
    - Categorical pipeline: most-frequent imputation → one-hot encoding.  
    - Final feature lists and `ColumnTransformer` inside a sklearn `Pipeline` named `preprocessor`:  
      ```python
-     NUMERIC_FEATURES = ['age', 'max_price_eur', 'price_to_max', 'tenure_years']
+     NUMERIC_FEATURES = ['age', 'max_price_eur', 'tenure_years']
      CATEGORICAL_FEATURES = ['position', 'club', 'nationality']
      # numeric: median impute → scale; categorical: constant impute → one-hot
      ```
@@ -132,8 +132,8 @@ Bundle preprocessing and prediction logic into one serializable object and expos
 
 ## 7. Key Learnings & Reflections
 
-- **Feature importance:** age and past price trends dominated model decisions.  
-- **Regularization impact:** Ridge with α=0.1 balanced bias-variance best.  
+- **Feature importance:** peak market value dominates, followed by age. Tenure, position, club and nationality add little.  
+- **Regularization impact:** the linear models did best with the strongest settings tried (Ridge α=10, Lasso α=0.1) but still trailed the tree models.  
 - **Domain integration:** age-decay multiplier improved early/player peak modeling by ~5% RMSE.  
 - **Wikipedia API usage:** dynamic enrichment of player metadata via public APIs taught me to blend data science with lightweight web scraping.  
 - **Next steps:** incorporate in-game performance metrics (e.g. xG, defensive actions) to refine value estimates.

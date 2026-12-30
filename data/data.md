@@ -70,7 +70,7 @@ The raw dataset did not consistently include up-to-date player ages. Since age i
 - **Script:** `src/data_split.py`  
 - **Outputs:** `X_train.csv`, `X_test.csv`, `y_train.csv`, `y_test.csv`  
 - **Method:** reproducible `train_test_split` with stratification on target values to maintain distribution balance.  
-- **Purpose:** ensure robust evaluation and prevent leakage.
+- **Purpose:** ensure robust evaluation and prevent leakage. Both `price` and its copy `price_eur` are removed from the inputs.
 
 ---
 

@@ -14,7 +14,7 @@ I built an end-to-end machine-learning pipeline that estimates and forecasts Bun
 **Who is this for?** Analysts, student researchers, and football ops folks who want quick, explainable valuations and short-horizon forecasts.
 
 ## What This Demonstrates
-- Data rigor: leakage-aware splits; careful missing-data handling; consistent preprocessing.
+- Data rigor: target leakage found and removed (see [RESULTS.md](RESULTS.md)); careful missing-data handling; consistent preprocessing.
 - Football-aware features: tenure, age/peak curves, position encodings, contract windows, progression signals; automated age retrieval via Wikipedia.
 - Modeling depth: Linear/Ridge/Lasso vs. tree ensembles (Random Forest, XGBoost) with cross-validated selection and hold-out evaluation.
 - Explainability: feature importances/attributions and error analysis to understand why predictions move.
@@ -22,7 +22,7 @@ I built an end-to-end machine-learning pipeline that estimates and forecasts Bun
 - Reproducibility: deterministic pipelines, clear artifacts, documented assumptions.
 
 ## What You Can Do
-- Price a player now: estimate current market value for a named player.
+- Price a player now: estimate a named player's current market value from their peak value, age, tenure, position, club and nationality.
 - Forecast progression: project value across future periods (monthly or yearly) for “extend vs. sell” scenarios.
 - Compare models: inspect trade-offs across learners and tune hyperparameters fairly.
 - Explain predictions: see which features drive value by position or player cohorts.
