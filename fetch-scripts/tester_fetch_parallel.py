@@ -24,8 +24,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import redirect_stdout, redirect_stderr
 
 # ───── CONFIG ────────────────────────────────────────────────────────────────
-# Absolute path to the input CSV containing a 'name' column.
-CSV_INPUT    = "/Users/asim/bundesliga-player-valuation/data/processed/players_clean.csv"
+# Path to the input CSV containing a 'name' column.
+PROJECT_DIR  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_INPUT    = os.path.join(PROJECT_DIR, "data", "processed", "players_clean.csv")
 # Column name in CSV that holds player names.
 NAME_COLUMN  = "name"
 # Number of threads to use for concurrent requests.

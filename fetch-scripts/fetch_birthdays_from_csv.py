@@ -3,7 +3,7 @@
 Script: fetch_birthdays_from_csv.py
 
 Hard-coded to read:
-  /Users/asim/bundesliga-player-valuation/data/processed/players_clean.csv
+  data/processed/players_clean.csv (relative to the project folder)
 Extracts the 'name' column, looks each up on Wikipedia, and prints:
   Name: Date of Birth
 """
@@ -15,7 +15,8 @@ import sys
 import os
 
 # 1) Hard-coded CSV path and column
-CSV_PATH    = "/Users/asim/bundesliga-player-valuation/data/processed/players_clean.csv"
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSV_PATH    = os.path.join(PROJECT_DIR, "data", "processed", "players_clean.csv")
 NAME_COLUMN = "name"
 
 def fetch_dob(name):
